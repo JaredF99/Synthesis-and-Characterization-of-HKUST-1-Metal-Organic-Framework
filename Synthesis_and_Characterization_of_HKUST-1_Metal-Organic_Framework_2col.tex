@@ -1,0 +1,688 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+% --------------------------------------------------------------------------
+% Engine & Typography Configuration (10pt NewTX / Times Serif + Microtype)
+% Compatible with pdflatex, xelatex, and lualatex
+% --------------------------------------------------------------------------
+\usepackage{iftex}
+\usepackage{amsmath}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage[protrusion=true]{microtype}
+\fi
+
+% --------------------------------------------------------------------------
+% Page Layout & Margins (US Letter, 2-Column Scientific Journal)
+% --------------------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  top=0.75in,
+  bottom=0.75in,
+  left=0.68in,
+  right=0.68in,
+  columnsep=0.25in,
+  headheight=20pt,
+  headsep=0.2in,
+  footskip=0.35in
+]{geometry}
+
+% --------------------------------------------------------------------------
+% Line Spacing & Paragraph Formatting
+% --------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+
+% --------------------------------------------------------------------------
+% Colors, Figures, Tables, Lists, and Hyperlinks
+% --------------------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{rowtint}{HTML}{F8FAFC}
+\definecolor{linkblue}{HTML}{0F4C81}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\dblfloatpagefraction}{0.82}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{caption}
+\captionsetup{
+  labelfont={bf,color=accentnavy},
+  textfont=normalfont,
+  labelsep=period,
+  font={footnotesize,stretch=1.05},
+  skip=5pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{
+  position=top,
+  justification=centering,
+  singlelinecheck=true
+}
+
+\newcommand{\fignote}[1]{%
+  \par\vspace{3pt}%
+  {\footnotesize\setstretch{1.04}\parbox{0.98\linewidth}{\noindent\textit{Note.} #1}\par}%
+}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.4em,
+  label=\textbullet,
+  topsep=2pt,
+  itemsep=1.5pt,
+  parsep=0pt
+}
+\setlist[enumerate]{
+  leftmargin=1.5em,
+  topsep=2pt,
+  itemsep=1.5pt,
+  parsep=0pt
+}
+
+% --------------------------------------------------------------------------
+% Running Headers & Footers
+% --------------------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape\textcolor{black!70}{Synthesis and Characterization of HKUST-1 Metal-Organic Framework}}
+  \fancyhead[R]{\footnotesize\textcolor{black!75}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --------------------------------------------------------------------------
+% Compact Numbered Section Headings
+% --------------------------------------------------------------------------
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.10\textheight}
+
+\setcounter{secnumdepth}{3}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\color{accentnavy}}
+  {\thesection}{0.55em}{}[\nopagebreak\vspace{1.5pt}{\color{rulegray}\titlerule[0.4pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsection}
+  {\normalfont\small\bfseries\color{accentnavy!90!black}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\small\bfseries\itshape\color{black!85}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt plus 2pt minus 1pt}{2pt plus 1pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accentnavy,
+  citecolor=accentnavy,
+  urlcolor=linkblue,
+  pdfusetitle
+]{hyperref}
+\urlstyle{same}
+
+% Helper environment for hanging-indent APA references
+\newenvironment{apareferences}{%
+  \par\begingroup
+  \footnotesize\setstretch{1.05}\raggedright%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{3.5pt plus 1pt}%
+  \everypar{\hangindent=1.5em\hangafter=1}%
+}{%
+  \par\endgroup
+}
+
+\title{Synthesis and Characterization of the Copper-Based Metal-Organic Framework HKUST-1 for Aqueous Methylene Blue Remediation}
+\author{Jared W. Fleischer}
+\date{June 20, 2020}
+
+\begin{document}
+
+\pagestyle{mainmatter}
+\pagenumbering{arabic}
+
+% ==========================================================================
+% FULL-WIDTH TITLE, AUTHOR, ABSTRACT & KEYWORDS BLOCK
+% ==========================================================================
+\twocolumn[{
+\begin{@twocolumnfalse}
+\thispagestyle{plain}
+\begin{center}
+  {\footnotesize\bfseries\scshape\textcolor{accentnavy}{Inorganic Chemistry Laboratory Technical Report}\par}
+  \vspace{4pt}
+  {\color{accentnavy}\rule{\textwidth}{1.0pt}\par}
+  \vspace{8pt}
+  {\Large\bfseries\color{accentnavy} Synthesis and Characterization of the Copper-Based Metal-Organic Framework HKUST-1 for Aqueous Methylene Blue Remediation\par}
+  \vspace{7pt}
+  {\normalsize\bfseries Jared W. Fleischer\par}
+  \vspace{2pt}
+  {\small Kettering University Department of Chemical Engineering\quad\textbullet\quad June 20, 2020\par}
+  \vspace{7pt}
+  {\color{rulegray}\rule{\textwidth}{0.5pt}\par}
+\end{center}
+\vspace{4pt}
+\begin{quote}
+\small\setstretch{1.05}
+\noindent\textbf{\color{accentnavy}Abstract---}This report investigates the green sonochemical synthesis, structural and thermal characterization, and aqueous organic dye adsorption capability of the copper-based metal-organic framework (MOF) HKUST-1 ($[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$, where $\mathrm{BTC^{3-}}$ is 1,3,5-benzenetricarboxylate). HKUST-1 was synthesized at ambient temperature within $10\ \mathrm{min}$ using ultrasonic irradiation ($40\ \mathrm{kHz}$, $120\ \mathrm{W}$) of copper(II) acetate monohydrate and trimesic acid ($\mathrm{H_3BTC}$) in a mixed \textit{N},\textit{N}-dimethylformamide/ethanol/water solvent system. Stoichiometric evaluation confirmed $\mathrm{Cu(CH_3COO)_2\cdot H_2O}$ as the limiting reagent under the $3\,\mathrm{Cu^{2+}}{:}2\,\mathrm{BTC^{3-}}$ coordination stoichiometry, corresponding to a theoretical yield of $2.02\ \mathrm{g}$ hydrated $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]$ ($1.85\ \mathrm{g}$ activated $[\mathrm{Cu_3(BTC)_2}]$) across the full stock preparation, or $100.8\ \mathrm{mg}$ hydrated ($92.5\ \mathrm{mg}$ activated) per $12\ \mathrm{mL}$ reaction tube. Optical microscopy revealed that whereas reference solvothermal crystals formed discrete, translucent turquoise octahedra, sonochemical cavitation produced a uniform green-blue microcrystalline dispersion. Fourier-transform infrared (FT-IR) spectroscopy verified complete deprotonation and bidentate coordination of $\mathrm{H_3BTC}$ via the shift of the free carboxylic acid $\mathrm{C{=}O}$ stretching band from $1689.64\ \mathrm{cm^{-1}}$ to asymmetric and symmetric paddlewheel carboxylate modes at $1643.35$, $1442.75$, and $1373.32\ \mathrm{cm^{-1}}$, accompanied by a broad coordinated-water $\mathrm{O{-}H}$ band at $3348.42\ \mathrm{cm^{-1}}$ and a $\mathrm{Cu{-}O}$ stretch at $486.06\ \mathrm{cm^{-1}}$. Powder X-ray diffraction (PXRD) across $2\theta = 5^\circ\text{--}30^\circ$ matched the simulated face-centered cubic ($Fm\bar{3}m$) reference pattern at diagnostic $(200)$, $(220)$, $(222)$, $(400)$, $(331)$, $(422)$, and $(333)/(511)$ reflections. Thermogravimetric and derivative thermogravimetric analysis (TGA/DTG) under $\mathrm{N_2}$ exhibited a $\sim 10.0\%$ dehydration loss near $100\,^\circ\mathrm{C}$ followed by a sharp $34.6\%$ linker decarboxylation step between $320\,^\circ\mathrm{C}$ and $351\,^\circ\mathrm{C}$ (maximum rate $-0.37\ \%/^\circ\mathrm{C}$ at $325.9\text{--}339.5\,^\circ\mathrm{C}$), consistent with the theoretical $2{:}1$ $\mathrm{CO_2}{:}\mathrm{H_2O}$ coordination stoichiometry. Batch UV-Vis spectrophotometry at $\lambda_{\max} = 665\ \mathrm{nm}$ ($\varepsilon = 6.89 \times 10^4\ \mathrm{L/(mol\cdot cm)}$, $R^2 = 0.9987$) demonstrated $71.0\%$ removal of $10.00\ \mu\mathrm{M}$ methylene blue within $1\ \mathrm{h}$ ($C_1 = 2.90\ \mu\mathrm{M}$), yielding an experimental adsorption capacity of $Q = 7.10\ \mu\mathrm{mol/g}$.
+
+\vspace{4pt}
+\noindent\textbf{\textit{Keywords:}} metal-organic frameworks, HKUST-1, Cu-BTC, sonochemical synthesis, green chemistry, FT-IR spectroscopy, powder X-ray diffraction, thermogravimetric analysis, methylene blue adsorption, Beer--Lambert law
+\end{quote}
+\vspace{2pt}
+{\color{rulegray}\rule{\textwidth}{0.5pt}\par}
+\vspace{10pt}
+\end{@twocolumnfalse}
+}]
+
+% ==========================================================================
+% 1. INTRODUCTION
+% ==========================================================================
+\section{Introduction}
+
+Synthetic organic dyes discharged from textile, leather, plastics, paper, printing, food-processing, cosmetic, and pharmaceutical manufacturing represent a persistent threat to aquatic ecosystems because chromophoric dye molecules exhibit high chemical stability, low biodegradability, and acute ecotoxicity under ambient environmental conditions (Lin et al., 2014). Among wastewater remediation technologies, solid-phase adsorption is particularly attractive because it operates efficiently at ambient temperature and pressure without generating hazardous secondary oxidation byproducts and can remove multiple dissolved colorants simultaneously (Lin et al., 2014). Designing high-capacity, energy-efficient adsorbents aligns directly with the Twelve Principles of Green Chemistry, which emphasize waste prevention, atom economy, less hazardous chemical syntheses, energy efficiency at ambient temperature and pressure, catalytic selectivity, and pollution prevention (American Chemical Society, n.d.).
+
+\subsection{Architecture and Coordination Chemistry of HKUST-1}
+
+Metal-organic frameworks (MOFs) are crystalline, microporous coordination polymers constructed from inorganic metal ions or polynuclear metal-oxo clusters bridged by multidentate organic linkers (Zhou \& Kitagawa, 2014). By bridging molecular coordination chemistry and solid-state materials science, MOFs provide exceptionally high internal surface areas, uniform pore apertures, and tunable chemical environments suited for gas storage, separations, catalysis, and aqueous pollutant capture (Rowsell \& Yaghi, 2006; Zhou \& Kitagawa, 2014).
+
+HKUST-1---formulated as $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$, where $\mathrm{BTC^{3-}}$ denotes the fully deprotonated 1,3,5-benzenetricarboxylate (trimesate) linker, and commercially marketed as Basolite\textsuperscript{\textregistered}~C~300---is one of the most widely studied benchmark MOFs owing to its straightforward preparation from inexpensive, commercially available precursors, permanent microporosity, and robust framework stability (Chui et al., 1999; Sigma-Aldrich, n.d.). Structurally, the secondary building unit (SBU) of HKUST-1 consists of a dimeric $\mathrm{Cu_2(COO)_4}$ ``paddlewheel'' cluster in which two $\mathrm{Cu^{2+}}$ centers are bridged by eight carboxylate oxygen atoms from four $\mathrm{BTC^{3-}}$ ligands in a pseudo-octahedral coordination geometry, with labile axial $\mathrm{H_2O}$ molecules occupying the apical sites along the $\mathrm{Cu\cdots Cu}$ vector (Chui et al., 1999). Trigonal-planar $\mathrm{BTC^{3-}}$ linkers interconnect these dicopper paddlewheels into a three-dimensional, open microporous network crystallizing in the face-centered cubic space group $Fm\bar{3}m$ ($a \approx 26.34\ \text{\AA}$). Thermal activation removes the axially coordinated water ligands without collapsing the cubic lattice, exposing coordinatively unsaturated $\mathrm{Cu^{2+}}$ Lewis-acid sites capable of binding polar guest molecules and ionic dyes (Chui et al., 1999; Lin et al., 2014).
+
+\subsection{Sonochemical Synthesis Mechanism}
+
+Conventional solvothermal syntheses of HKUST-1 typically require prolonged heating ($12\text{--}24\ \mathrm{h}$) in sealed autoclaves at elevated temperatures ($110\text{--}180\,^\circ\mathrm{C}$), incurring substantial energy consumption (Chen et al., 2018; Chui et al., 1999). Ultrasonic irradiation offers a rapid, economical, and environmentally benign alternative that fulfills green-chemistry energy-efficiency principles at ambient temperature and pressure (Li et al., 2009). Acoustic irradiation of a liquid reaction medium induces acoustic cavitation---the nucleation, oscillatory growth, and implosive collapse of microscopic vapor/gas bubbles (Suslick, 1988, 1990). Adiabatic bubble collapse generates transient, localized ``hot spots'' characterized by extreme effective temperatures ($\sim 5{,}000\ \mathrm{K}$), high transient pressures ($\sim 1{,}000\ \mathrm{atm}$), and heating/cooling rates exceeding $10^9\ \mathrm{K/s}$ (Suslick, 1990). These localized microenvironments supply the activation energy required to deprotonate $\mathrm{H_3BTC}$ and assemble the dicopper paddlewheel framework rapidly at bulk room temperature according to the overall stoichiometric reaction
+\begin{multline}\label{eq:hkust1_rxn}
+  3\,\mathrm{Cu(CH_3COO)_2\cdot H_2O} + 2\,\mathrm{H_3BTC} \\
+  \xrightarrow[\mathrm{DMF / EtOH / H_2O}]{\text{)))},\ \text{r.t.},\ 10\text{ min}}
+  \mathrm{Cu_3(BTC)_2(H_2O)_3} + 6\,\mathrm{CH_3COOH}\,,
+\end{multline}
+as illustrated schematically in Figure~\ref{fig:rxn_scheme} (Li et al., 2009).
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{hkust1_fig01_synthesis_scheme.png}
+  \caption{Room-Temperature Ultrasonic-Assisted Synthesis Pathway of HKUST-1}
+  \label{fig:rxn_scheme}
+  \fignote{Copper(II) acetate and 1,3,5-benzenetricarboxylic acid ($\mathrm{H_3BTC}$) react in a mixed $\mathrm{DMF/EtOH/H_2O}$ solvent medium under ultrasonic cavitation (denoted ``)))'') at room temperature for $10\ \mathrm{min}$ to yield the cubic microporous framework $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$ (adapted from Li et al., 2009).}
+\end{figure*}
+
+\subsection{Solid-State and Spectrophotometric Characterization Principles}
+
+Comprehensive verification of MOF synthesis requires complementary structural, crystallographic, thermal, and functional probes:
+\begin{itemize}
+  \item \textbf{Fourier-Transform Infrared (FT-IR) Spectroscopy:} Non-destructively probes molecular vibrational modes using milligram sample quantities (University of South Florida, 2016). Deprotonation of free carboxylic acid groups ($-\mathrm{COOH}$) in $\mathrm{H_3BTC}$ and coordination to $\mathrm{Cu^{2+}}$ paddlewheels shifts the sharp carbonyl stretch ($\nu(\mathrm{C{=}O}) \approx 1690\ \mathrm{cm^{-1}}$) to lower-wavenumber asymmetric and symmetric bridging carboxylate bands ($\nu_{\mathrm{as}}(\mathrm{COO^-})$ and $\nu_{\mathrm{s}}(\mathrm{COO^-})$) while introducing coordinated $\mathrm{O{-}H}$ and $\mathrm{Cu{-}O}$ vibrations.
+  \item \textbf{Powder X-Ray Diffraction (PXRD):} Evaluates long-range crystalline order, unit-cell symmetry, and phase purity non-destructively via constructive X-ray interference governed by Bragg's law,
+  \begin{equation}\label{eq:bragg}
+    n\lambda = 2d_{hkl}\sin\theta\,,
+  \end{equation}
+  where $\lambda$ is the incident X-ray wavelength ($\mathrm{Cu\,K\alpha} = 1.5418\ \text{\AA}$), $d_{hkl}$ is the interplanar spacing for Miller indices $(hkl)$, and $\theta$ is the Bragg diffraction half-angle. Matching experimental $2\theta$ peak positions and profiles against calculated crystallographic patterns verifies framework topology and phase purity.
+  \item \textbf{Thermogravimetric Analysis (TGA):} Continuously records sample mass as a function of temperature under a controlled inert atmosphere to resolve stepwise mass losses arising from solvent/water desorption and thermal linker decomposition, enabling quantitative verification of coordination unit stoichiometry.
+  \item \textbf{UV-Vis Spectrophotometry and Batch Dye Adsorption:} Quantifies residual aqueous methylene blue ($\mathrm{MB^+}$) concentrations by comparing monochromatic light absorption at $\lambda_{\max} = 665\ \mathrm{nm}$ against a deionized-water blank according to the Beer--Lambert law,
+  \begin{equation}\label{eq:beers}
+    A = \varepsilon b C\,,
+  \end{equation}
+  where $A$ is dimensionless absorbance, $\varepsilon$ is molar absorptivity, $b$ is optical cuvette path length, and $C$ is molar chromophore concentration. At fixed path length $b$ and wavelength, $A$ varies linearly with $C$, allowing direct determination of post-adsorption equilibrium dye concentration $C_1$ and adsorbent uptake capacity $Q$:
+  \begin{equation}\label{eq:adsorption_q}
+    Q = \frac{\left(C_0 - C_1\right)V}{m}\,,
+  \end{equation}
+  where $C_0$ and $C_1$ are the initial and post-treatment methylene blue concentrations ($\mu\mathrm{M}$), $V$ is the solution volume ($\mathrm{L}$), and $m$ is the mass of thermally activated HKUST-1 ($\mathrm{g}$).
+\end{itemize}
+
+Accordingly, the objectives of this investigation were (1)~to synthesize HKUST-1 rapidly at room temperature via ultrasonic cavitation, (2)~to characterize its crystal morphology, coordination bonding, phase purity, and thermal stoichiometry using optical microscopy, FT-IR, PXRD, and TGA/DTG, and (3)~to quantify its batch adsorption capacity for removing methylene blue from aqueous solution.
+
+% ==========================================================================
+% 2. EXPERIMENTAL METHOD
+% ==========================================================================
+\section{Experimental Method}
+
+\subsection{Materials, Instrumentation, and Chemical Safety}
+
+Reagents employed in the synthesis and adsorption experiments included 1,3,5-benzenetricarboxylic acid ($\mathrm{H_3BTC}$, $98\%$, CAS~554-95-0), copper(II) acetate monohydrate ($\mathrm{Cu(CH_3COO)_2\cdot H_2O}$, CAS~6046-93-1), \textit{N},\textit{N}-dimethylformamide ($\mathrm{DMF}$, CAS~68-12-2), ethanol ($95\%$, CAS~64-17-5), solvothermal reference HKUST-1 (Basolite\textsuperscript{\textregistered}~C~300, CAS~51937-85-0), methylene blue hydrate (CAS~122965-43-9), and deionized ($\mathrm{DI}$) water (CAS~7732-18-5). Complete Globally Harmonized System (GHS) hazard classifications and toxicological precautions for all chemicals are compiled in Appendix~\ref{app:safety} (Table~\ref{tab:ghs_hkust1}). Notably, because $\mathrm{DMF}$ is a flammable liquid classified as a Category~1B reproductive toxicant and dermal/inhalation hazard, and $\mathrm{Cu(CH_3COO)_2\cdot H_2O}$ causes severe skin and eye damage and acute aquatic toxicity, all organic solvent handling was conducted inside a ventilated chemical fume hood with nitrile gloves, splash goggles, and dedicated heavy-metal/organic waste segregation.
+
+Synthesis and isolation utilized an ultrasonic cleaner bath ($40\ \mathrm{kHz}$, $120\ \mathrm{W}$), $20\ \mathrm{mL}$ glass reaction vials/tubes, $15\ \mathrm{mL}$ capped polypropylene centrifuge tubes, a benchtop centrifuge, watch glasses, a laboratory drying oven ($130\,^\circ\mathrm{C}$), and a vacuum desiccator. Analytical characterization employed an optical light microscope with glass slides, a Shimadzu FT-IR spectrometer ($4000\text{--}450\ \mathrm{cm^{-1}}$), a Shimadzu XRD-6100 powder X-ray diffractometer ($\mathrm{Cu\,K\alpha}$ radiation with nickel $\mathrm{K\beta}$ filter), a nitrogen-purged thermogravimetric analyzer, $10.00\ \mathrm{mL}$ Class~A volumetric flasks, $50\ \mathrm{mL}$ burettes, $1.00\ \mathrm{cm}$ optical-path cuvettes, and a visible-range spectrophotometer operated at $665\ \mathrm{nm}$.
+
+\subsection{Ultrasonic-Assisted Synthesis of HKUST-1}
+
+Two precursor stock solutions were prepared at ambient temperature. Solution~A was prepared by dissolving $2.144\ \mathrm{g}$ ($10.20\ \mathrm{mmol}$) of 1,3,5-benzenetricarboxylic acid in a mixed organic solvent comprising $120\ \mathrm{mL}$ of $\mathrm{DMF}$ and $40\ \mathrm{mL}$ of $95\%$ ethanol ($160\ \mathrm{mL}$ total volume; $0.0638\ \mathrm{M}\ \mathrm{H_3BTC}$). Solution~B was prepared by dissolving $1.832\ \mathrm{g}$ ($9.176\ \mathrm{mmol}$) of copper(II) acetate monohydrate in $80\ \mathrm{mL}$ of $\mathrm{DI}$ water ($0.1147\ \mathrm{M}\ \mathrm{Cu^{2+}}$). Glass reaction tubes were pre-cleaned in the ultrasonic bath ($40\ \mathrm{kHz}$, $120\ \mathrm{W}$) for $10\ \mathrm{min}$ at room temperature. For each reaction batch, $8.0\ \mathrm{mL}$ of Solution~A ($0.510\ \mathrm{mmol}\ \mathrm{H_3BTC}$) and $4.0\ \mathrm{mL}$ of Solution~B ($0.459\ \mathrm{mmol}\ \mathrm{Cu^{2+}}$) were combined in a $20\ \mathrm{mL}$ tube and irradiated in the ultrasonic bath ($40\ \mathrm{kHz}$, $120\ \mathrm{W}$) at room temperature for $10\ \mathrm{min}$, immediately precipitating a turquoise-green suspension.
+
+The resulting suspension was transferred into $15\ \mathrm{mL}$ centrifuge tubes and isolated by centrifugation at $3{,}000\ \mathrm{rpm}$ for at least $8\ \mathrm{min}$. To remove unreacted precursors, acetic acid byproduct, and occluded $\mathrm{DMF}$, the solid pellet was washed twice with $10\ \mathrm{mL}$ portions of $\mathrm{DI}$ water and twice with $10\ \mathrm{mL}$ portions of $95\%$ ethanol, re-centrifuging and decanting the supernatant after each wash. The purified microcrystalline solid was transferred onto a clean watch glass and air-dried at ambient temperature prior to solid-state characterization.
+
+\subsection{Solid-State Characterization Procedures}
+
+\subsubsection{Optical Microscopy and FT-IR Spectroscopy}
+
+For morphological comparison, a small portion of the ultrasonically synthesized HKUST-1 powder was placed on the left side of a glass microscope slide, while crystals of a solvothermally synthesized reference HKUST-1 sample were placed on the right side. Several drops of $95\%$ ethanol were added to disperse both specimens evenly, and crystal habit, color, and particle size were examined under an optical microscope. Vibrational spectra of both the free $\mathrm{H_3BTC}$ ligand and the dried ultrasonic HKUST-1 product were then collected across $4000\text{--}450\ \mathrm{cm^{-1}}$ by FT-IR spectroscopy, recording peak wavenumbers, percent transmittances, and integrated band areas for comparison against literature assignments.
+
+\subsubsection{Powder X-Ray Diffraction and Thermogravimetric Analysis}
+
+Finely dispersed HKUST-1 powder was mounted onto a flat sample holder and analyzed under ambient conditions on a Shimadzu XRD-6100 diffractometer using Ni-filtered $\mathrm{Cu\,K\alpha}$ radiation across a scan range of $2\theta = 5^\circ\text{--}30^\circ$ with a step size of $\Delta(2\theta) = 0.02^\circ$ and a scan rate of $2^\circ/\mathrm{min}$ ($\sim 15\ \mathrm{min}$ total acquisition time). Diffractogram data were exported in ASCII format and co-plotted alongside the calculated cubic HKUST-1 reference pattern to compare reflection angles, peak widths, and relative intensities.
+
+Thermal stability and volatile/linker composition were evaluated by TGA under an inert flowing $\mathrm{N_2}$ atmosphere using $\sim 10\ \mathrm{mg}$ of sample heated from $25\,^\circ\mathrm{C}$ to $580\,^\circ\mathrm{C}$ at a constant ramp rate of $10\,^\circ\mathrm{C/min}$. Both remaining mass percentage and its first derivative with respect to temperature ($\mathrm{d}m/\mathrm{d}T$, $\%/{^\circ\mathrm{C}}$) were analyzed to quantify dehydration and decarboxylation transitions.
+
+\subsection{Spectrophotometric Methylene Blue Adsorption Assay}
+
+Prior to dye adsorption testing, synthesized HKUST-1 samples were transferred into a $20\ \mathrm{mL}$ glass vial, thermally activated in an oven at $130\,^\circ\mathrm{C}$ for $1\ \mathrm{h}$ to desorb pore water and expose open $\mathrm{Cu^{2+}}$ coordination sites, and cooled to room temperature inside a desiccator. From an aqueous $10.00\ \mu\mathrm{M}$ methylene blue stock solution, four diluted calibration standards ($2.00$, $4.00$, $6.00$, and $8.00\ \mu\mathrm{M}$) were prepared in $10.00\ \mathrm{mL}$ volumetric flasks using $\mathrm{DI}$ water according to Table~\ref{tab:mb_dilutions}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Preparation of Aqueous Methylene Blue Spectrophotometric Calibration Standards}
+  \label{tab:mb_dilutions}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4pt}
+  \scriptsize
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Standard ID} & \textbf{Stock (mL)} & \textbf{Flask (mL)} & \textbf{Final MB ($\mu\mathrm{M}$)} \\
+    \midrule
+    Blank ($\mathrm{DI}$ Water) & 0.00 & 10.00 & 0.00 \\
+    \rowcolor{rowtint} Solution 1 & 2.00 & 10.00 & 2.00 \\
+    Solution 2 & 4.00 & 10.00 & 4.00 \\
+    \rowcolor{rowtint} Solution 3 & 6.00 & 10.00 & 6.00 \\
+    Solution 4 & 8.00 & 10.00 & 8.00 \\
+    \rowcolor{rowtint} Stock Solution & 10.00 & 10.00 & 10.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Using $\mathrm{DI}$ water as the optical blank in $1.00\ \mathrm{cm}$ cuvettes, absorbances of Solutions~1--4 and the undiluted $10.00\ \mu\mathrm{M}$ stock were measured at the methylene blue absorption maximum ($\lambda_{\max} = 665\ \mathrm{nm}$) and fitted via linear regression through the origin ($A = \varepsilon b C$). For the batch adsorption test, $m = 0.010\ \mathrm{g}$ ($10\ \mathrm{mg}$) of activated HKUST-1 was added to $V = 10.0\ \mathrm{mL}$ ($0.0100\ \mathrm{L}$) of $10.00\ \mu\mathrm{M}$ methylene blue solution in a capped $20\ \mathrm{mL}$ glass vial, agitated continuously at room temperature for $1\ \mathrm{h}$, and allowed to settle undisturbed until the HKUST-1 solids sedimented cleanly at the bottom of the vial beneath a clarified upper solution. An aliquot of the clarified supernatant was transferred into a $1.00\ \mathrm{cm}$ cuvette, its absorbance at $665\ \mathrm{nm}$ was recorded, and the residual concentration $C_1$ and specific uptake $Q$ ($\mu\mathrm{mol/g}$) were computed via Equations~\eqref{eq:beers} and~\eqref{eq:adsorption_q}.
+
+% ==========================================================================
+% 3. RESULTS AND DISCUSSION
+% ==========================================================================
+\section{Results and Discussion}
+
+\subsection{Stoichiometric Limiting-Reagent and Theoretical Yield Analysis}
+
+Converting the precursor masses used to prepare Stock Solutions~A and~B into molar quantities gives
+\begin{align}
+  n_{\mathrm{Cu,stock}} &= \frac{m_{\mathrm{Cu(OAc)_2\cdot H_2O}}}{M_{\mathrm{Cu(OAc)_2\cdot H_2O}}}
+  = \frac{1.832\ \mathrm{g}}{199.65\ \mathrm{g/mol}} \nonumber \\
+  &= 9.176 \times 10^{-3}\ \mathrm{mol} \approx 0.0092\ \mathrm{mol}\,, \label{eq:mol_cu} \\
+  n_{\mathrm{H_3BTC,stock}} &= \frac{m_{\mathrm{H_3BTC}}}{M_{\mathrm{H_3BTC}}}
+  = \frac{2.144\ \mathrm{g}}{210.14\ \mathrm{g/mol}} \nonumber \\
+  &= 1.020 \times 10^{-2}\ \mathrm{mol} \approx 0.0102\ \mathrm{mol}\,. \label{eq:mol_btc}
+\end{align}
+Because each $12\ \mathrm{mL}$ sonochemical reaction tube combined $8.0\ \mathrm{mL}$ of Solution~A ($1/20$ of the $160\ \mathrm{mL}$ stock) with $4.0\ \mathrm{mL}$ of Solution~B ($1/20$ of the $80\ \mathrm{mL}$ stock), individual reaction tubes maintained the identical precursor molar proportions ($0.459\ \mathrm{mmol}\ \mathrm{Cu^{2+}}$ and $0.510\ \mathrm{mmol}\ \mathrm{H_3BTC}$). Evaluating stoichiometric equivalents against the $3\,\mathrm{Cu^{2+}}{:}2\,\mathrm{BTC^{3-}}$ ratio of Equation~\eqref{eq:hkust1_rxn} confirms copper(II) acetate monohydrate as the limiting reagent:
+\begin{multline}\label{eq:limiting}
+  \frac{n_{\mathrm{Cu,stock}}}{3} = 3.059 \times 10^{-3}\ \mathrm{mol\ HKUST\text{-}1} \\
+  \;<\;
+  \frac{n_{\mathrm{H_3BTC,stock}}}{2} = 5.101 \times 10^{-3}\ \mathrm{mol\ HKUST\text{-}1}\,,
+\end{multline}
+with $\mathrm{H_3BTC}$ present in $66.8\%$ stoichiometric excess to drive complete $\mathrm{Cu^{2+}}$ coordination. Table~\ref{tab:yield_summary} summarizes the resulting theoretical yields for both hydrated $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]$ ($M = 658.92\ \mathrm{g/mol}$) and activated anhydrous $[\mathrm{Cu_3(BTC)_2}]$ ($M = 604.87\ \mathrm{g/mol}$) on the full stock and per-tube aliquot bases.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Precursor Stoichiometry and Theoretical Yield of HKUST-1}
+  \label{tab:yield_summary}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{6pt}
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Species / Yield Basis} & \textbf{Molar Mass (g/mol)} & \textbf{Full Stock ($240\ \mathrm{mL}$)} & \textbf{Single Tube ($12\ \mathrm{mL}$)} & \textbf{Stoich. Role} \\
+    \midrule
+    $\mathrm{Cu(CH_3COO)_2\cdot H_2O}$ & 199.65 & $9.18\ \mathrm{mmol}$ ($1.832\ \mathrm{g}$) & $0.459\ \mathrm{mmol}$ ($91.6\ \mathrm{mg}$) & Limiting ($3\ \mathrm{eq}$) \\
+    \rowcolor{rowtint} $\mathrm{H_3BTC}$ & 210.14 & $10.20\ \mathrm{mmol}$ ($2.144\ \mathrm{g}$) & $0.510\ \mathrm{mmol}$ ($107.2\ \mathrm{mg}$) & Excess ($2\ \mathrm{eq}$) \\
+    \midrule
+    $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]$ (Hydrated) & 658.92 & $3.06\ \mathrm{mmol}$ ($2.02\ \mathrm{g}$) & $0.153\ \mathrm{mmol}$ ($100.8\ \mathrm{mg}$) & Product ($1\ \mathrm{eq}$) \\
+    \rowcolor{rowtint} $[\mathrm{Cu_3(BTC)_2}]$ (Activated)$^\dagger$ & 604.87 & $3.06\ \mathrm{mmol}$ ($1.85\ \mathrm{g}$) & $0.153\ \mathrm{mmol}$ ($92.5\ \mathrm{mg}$) & Product ($1\ \mathrm{eq}$) \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ Multiplying $n_{\mathrm{Cu,stock}} = 0.00918\ \mathrm{mol}$ directly by $M_{[\mathrm{Cu_3(BTC)_2}]} = 604.87\ \mathrm{g/mol}$ without dividing by $3\ \mathrm{mol\ Cu}/\mathrm{mol\ unit}$ yields the unscaled $5.55\ \mathrm{g}$ reference mass cited in preliminary worksheet calculations ($5.55\ \mathrm{g} / 3 = 1.85\ \mathrm{g}$).}
+\end{table*}
+
+\subsection{Crystal Morphology by Optical Microscopy}
+
+Optical micrographs comparing the solvothermally prepared reference HKUST-1 against the room-temperature sonochemical product are presented in Figure~\ref{fig:microscopy}. Consistent with slow crystal growth under static elevated-temperature solvothermal conditions, the solvothermal reference (Figure~\ref{fig:microscopy}A) exhibited large, discrete, translucent turquoise octahedral and bipyramidal single crystals with sharply defined $\{111\}$ facets reflective of its underlying cubic $Fm\bar{3}m$ lattice symmetry (Chui et al., 1999). By contrast, the ultrasonically synthesized HKUST-1 (Figure~\ref{fig:microscopy}B) appeared under identical optical magnification as a homogeneous, opaque green-turquoise microcrystalline dispersion whose individual crystallites were below the optical resolution limit. This dramatic particle-size reduction is a classic signature of sonochemical crystallization: intense acoustic cavitation triggers instantaneous, high-density homogeneous nucleation throughout the reaction volume during the $10\ \mathrm{min}$ irradiation window, yielding sub-micrometer nanocrystallites rather than large slow-grown polyhedra (Li et al., 2009).
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{hkust1_fig02_microscopy.pdf}
+  \caption{Optical Micrographs Comparing Solvothermal Reference and Ultrasonically Synthesized HKUST-1}
+  \label{fig:microscopy}
+  \fignote{Crystals were dispersed in $95\%$ ethanol on a glass slide. (A)~Solvothermal HKUST-1 exhibits well-faceted, translucent turquoise octahedral/pyramidal crystals ($50\text{--}200\ \mu\mathrm{m}$). (B)~Ultrasonically synthesized HKUST-1 ($10\ \mathrm{min}$, $40\ \mathrm{kHz}$, r.t.) forms a uniform green-blue microcrystalline dispersion due to rapid cavitation-induced nucleation.}
+\end{figure*}
+
+\subsection{Vibrational Characterization by FT-IR Spectroscopy}
+
+Figures~\ref{fig:ftir_btc} and~\ref{fig:ftir_hkust1} present the FT-IR transmittance spectra of the free $\mathrm{H_3BTC}$ organic linker and the ultrasonically synthesized HKUST-1 framework, respectively, with key diagnostic vibrational assignments summarized in Table~\ref{tab:ftir_compare} (complete Shimadzu peak integration tables are archived in Appendix~\ref{app:ftir_raw}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{hkust1_fig03_ftir_h3btc.png}
+  \caption{FT-IR Transmittance Spectrum of the Free 1,3,5-Benzenetricarboxylic Acid ($\mathrm{H_3BTC}$) Precursor}
+  \label{fig:ftir_btc}
+  \fignote{Recorded across $4000\text{--}450\ \mathrm{cm^{-1}}$ (Shimadzu \texttt{Data465}). Diagnostic features include the hydrogen-bonded carboxylic acid $\mathrm{O{-}H}$ dimer envelope ($2816.07$ and $2538.32\ \mathrm{cm^{-1}}$), the sharp protonated $\mathrm{C{=}O}$ stretch at $1689.64\ \mathrm{cm^{-1}}$, and strong $\mathrm{C{-}O}$ stretching at $1265.30\ \mathrm{cm^{-1}}$.}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{hkust1_fig04_ftir_hkust1.png}
+  \caption{FT-IR Transmittance Spectrum of Ultrasonically Synthesized HKUST-1}
+  \label{fig:ftir_hkust1}
+  \fignote{Recorded across $4000\text{--}450\ \mathrm{cm^{-1}}$ (Shimadzu \texttt{Data491}). Complete disappearance of the $1689.64\ \mathrm{cm^{-1}}$ acid $\mathrm{C{=}O}$ band and emergence of carboxylate $\nu_{\mathrm{as}}(\mathrm{COO^-})$ at $1643.35\ \mathrm{cm^{-1}}$, $\nu_{\mathrm{s}}(\mathrm{COO^-})$ at $1442.75$ and $1373.32\ \mathrm{cm^{-1}}$, coordinated water $\nu(\mathrm{O{-}H})$ at $3348.42\ \mathrm{cm^{-1}}$, and $\nu(\mathrm{Cu{-}O})$ at $486.06\ \mathrm{cm^{-1}}$ confirm dicopper paddlewheel assembly.}
+\end{figure}
+
+In the spectrum of free $\mathrm{H_3BTC}$ (Figure~\ref{fig:ftir_btc}), protonated carboxylic acid ($-\mathrm{COOH}$) groups produce a broad, hydrogen-bonded $\mathrm{O{-}H}$ stretching envelope spanning $3100\text{--}2500\ \mathrm{cm^{-1}}$ (sub-maxima at $2816.07$ and $2538.32\ \mathrm{cm^{-1}}$), a sharp, intense carbonyl stretching band $\nu(\mathrm{C{=}O})$ at $1689.64\ \mathrm{cm^{-1}}$ ($59.60\%\ T$), aromatic ring $\mathrm{C{=}C}$ vibrations at $1604.77$, $1450.47$, and $1396.46\ \mathrm{cm^{-1}}$, a strong coupled $\mathrm{C{-}O}$ stretch / in-plane $\mathrm{C{-}O{-}H}$ bend at $1265.30\ \mathrm{cm^{-1}}$ ($54.42\%\ T$), and out-of-plane $\mathrm{O{-}H}$ and trisubstituted aromatic $\mathrm{C{-}H}$ deformations at $879.54$, $740.67$, and $686.66\ \mathrm{cm^{-1}}$.
+
+Upon ultrasonic reaction with $\mathrm{Cu(CH_3COO)_2\cdot H_2O}$ to form HKUST-1 (Figure~\ref{fig:ftir_hkust1}), four diagnostic spectral changes confirm successful framework coordination and high product purity:
+\begin{enumerate}
+  \item \textbf{Carboxylate Coordination Shift:} The sharp protonated carboxylic acid $\nu(\mathrm{C{=}O})$ band at $1689.64\ \mathrm{cm^{-1}}$ and the strong acid $\nu(\mathrm{C{-}O})$ band at $1265.30\ \mathrm{cm^{-1}}$ vanish completely, confirming exhaustive deprotonation of $\mathrm{H_3BTC}$ without residual unreacted linker. In their place, bidentate bridging of $\mathrm{COO^-}$ across the $\mathrm{Cu_2(COO)_4}$ paddlewheel equalizes carbon--oxygen bond order, red-shifting the asymmetric carboxylate stretch $\nu_{\mathrm{as}}(\mathrm{COO^-})$ to $1643.35\ \mathrm{cm^{-1}}$ ($62.66\%\ T$) and producing intense symmetric carboxylate stretches $\nu_{\mathrm{s}}(\mathrm{COO^-})$ at $1442.75$ and $1373.32\ \mathrm{cm^{-1}}$ ($54.00\%\ T$) (Li et al., 2009; Lin et al., 2014).
+  \item \textbf{Coordinated Water Signature:} The broad carboxylic acid dimer envelope ($3100\text{--}2500\ \mathrm{cm^{-1}}$) is replaced by a strong, well-defined $\nu(\mathrm{O{-}H})$ stretching band centered at $3348.42\ \mathrm{cm^{-1}}$ ($76.46\%\ T$), arising from axially coordinated $\mathrm{H_2O}$ ligands and hydrogen-bonded pore water within $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$.
+  \item \textbf{Trace Pore Solvent and Aromatic Backbone Retention:} Weak aliphatic $\nu(\mathrm{C{-}H})$ stretching at $2970.38\ \mathrm{cm^{-1}}$ and intense $\mathrm{C{-}O}$/aliphatic modes at $1087.85$ and $1041.56\ \mathrm{cm^{-1}}$ reflect minor residual ethanol/$\mathrm{DMF}$ retained in the micropores after ambient air-drying, while out-of-plane 1,3,5-trisubstituted benzene $\gamma(\mathrm{C{-}H})$ bends persist cleanly at $879.54$ and $725.23\ \mathrm{cm^{-1}}$.
+  \item \textbf{Metal--Ligand Bond Formation:} Appearance of a distinct low-frequency absorption at $486.06\ \mathrm{cm^{-1}}$ directly confirms $\mathrm{Cu{-}O}$ bond stretching within the dicopper tetracarboxylate secondary building unit.
+\end{enumerate}
+
+\begin{table*}[!t]
+  \centering
+  \caption{Comparison of Diagnostic FT-IR Vibrational Bands for Free $\mathrm{H_3BTC}$ and Synthesized HKUST-1}
+  \label{tab:ftir_compare}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{6pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}rrY@{}}
+    \toprule
+    \textbf{$\mathrm{H_3BTC}$ ($\mathrm{cm^{-1}}$)} & \textbf{HKUST-1 ($\mathrm{cm^{-1}}$)} & \textbf{Vibrational Mode Assignment and Structural Interpretation} \\
+    \midrule
+    --- & 3348.42 (s, br) & $\nu(\mathrm{O{-}H})$ of axially coordinated and physisorbed $\mathrm{H_2O}$ in HKUST-1 \\
+    \rowcolor{rowtint} 2816.07, 2538.32 & --- & Hydrogen-bonded carboxylic acid dimer $\nu(\mathrm{O{-}H})$ (absent after deprotonation) \\
+    --- & 2970.38 (w) & Aliphatic $sp^3$ $\nu(\mathrm{C{-}H})$ of trace occluded ethanol / $\mathrm{DMF}$ in pores \\
+    \rowcolor{rowtint} 1689.64 (vs) & --- & Protonated carboxylic acid $\nu(\mathrm{C{=}O})$ stretch (absent in coordinated MOF) \\
+    --- & 1643.35 (s) & Bridging carboxylate asymmetric stretch $\nu_{\mathrm{as}}(\mathrm{COO^-})$ on $\mathrm{Cu_2}$ paddlewheel \\
+    \rowcolor{rowtint} 1604.77, 1450.47 & 1442.75 (m) & Aromatic ring $\nu(\mathrm{C{=}C})$ coupled with symmetric $\nu_{\mathrm{s}}(\mathrm{COO^-})$ stretch \\
+    1396.46 (s) & 1373.32 (vs) & Symmetric bridging carboxylate stretch $\nu_{\mathrm{s}}(\mathrm{COO^-})$ ($\Delta\nu = 270\ \mathrm{cm^{-1}}$) \\
+    \rowcolor{rowtint} 1265.30 (vs) & --- & Protonated acid $\nu(\mathrm{C{-}O})$ / in-plane $\delta(\mathrm{O{-}H})$ (absent upon coordination) \\
+    1111.00 (m) & 1087.85, 1041.56 & In-plane aromatic $\delta(\mathrm{C{-}H})$ and coordinated $\mathrm{C{-}O}$ / residual EtOH stretch \\
+    \rowcolor{rowtint} 879.54, 740.67, 686.66 & 879.54, 725.23 & Out-of-plane 1,3,5-trisubstituted aromatic $\gamma(\mathrm{C{-}H})$ and carboxylate bend \\
+    --- & 486.06 (m) & $\nu(\mathrm{Cu{-}O})$ metal--oxygen stretching vibration of $\mathrm{Cu_2(COO)_4}$ SBU \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{Abbreviations: vs = very strong, s = strong, m = medium, w = weak, br = broad.}
+\end{table*}
+
+\subsection{Crystalline Phase Purity by Powder X-Ray Diffraction}
+
+Figure~\ref{fig:pxrd} overlays the experimental ambient PXRD pattern of the ultrasonically synthesized HKUST-1 powder across $2\theta = 5^\circ\text{--}30^\circ$ against the calculated diffractogram for cubic HKUST-1 ($Fm\bar{3}m$). The experimental pattern exhibits sharp, intense Bragg reflections at $2\theta \approx 6.7^\circ$ $(200)$, $9.5^\circ$ $(220)$, $11.7^\circ$ $(222)$, $13.5^\circ$ $(400)$, $14.7^\circ$ $(331)$, $16.4^\circ$ $(420)$, $17.5^\circ$ $(422)$, $19.0^\circ$ $(333)/(511)$, $20.3^\circ$ $(440)$, $24.2^\circ$, $26.0^\circ$, and $29.3^\circ$, matching the calculated $2\theta$ positions across the entire angular domain with negligible angular offset. Absence of extraneous diffraction peaks from unreacted monoclinic $\mathrm{Cu(CH_3COO)_2\cdot H_2O}$, crystalline $\mathrm{H_3BTC}$, or $\mathrm{CuO}$ impurities confirms high phase purity achieved within just $10\ \mathrm{min}$ of room-temperature sonication (Li et al., 2009).
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{hkust1_fig05_pxrd.pdf}
+  \caption{Experimental and Calculated Powder X-Ray Diffraction (PXRD) Patterns of HKUST-1}
+  \label{fig:pxrd}
+  \fignote{Collected on a Shimadzu XRD-6100 ($\mathrm{Cu\,K\alpha}$, Ni filter, $2\theta = 5^\circ\text{--}30^\circ$, $\Delta 2\theta = 0.02^\circ$, $2^\circ/\mathrm{min}$). Principal reflections are indexed to the face-centered cubic $Fm\bar{3}m$ lattice ($a \approx 26.34\ \text{\AA}$). Variations in relative peak intensity at $(200)$ ($6.7^\circ$) and $(422)$ vs. $(333)/(511)$ ($17.5^\circ$ vs. $19.0^\circ$) reflect pore hydration in the air-dried experimental sample relative to the evacuated crystal model.}
+\end{figure*}
+
+Only two subtle differences distinguish the experimental and calculated traces in Figure~\ref{fig:pxrd}: an elevated diffuse background baseline ($\sim 1{,}900\ \mathrm{counts}$) attributable to fluorescence and scattering from sub-micrometer sonochemical crystallites on the ambient holder, and an inversion in relative intensity between the $(422)$ peak at $17.5^\circ$ and the $(333)/(511)$ peak at $19.0^\circ$ (where $I_{19.0^\circ} > I_{17.5^\circ}$ experimentally, whereas $I_{17.5^\circ} > I_{19.0^\circ}$ in the calculated trace, alongside a slightly lower relative $(200)/(222)$ intensity ratio). Crystallographically, the structure factors of low-index $(200)$ and $(333)/(511)$ planes in HKUST-1 are highly sensitive to electron density inside the hydrophilic micropores; air-dried hydrated $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]\cdot x\mathrm{H_2O}$ routinely exhibits suppressed $(200)$ intensity and enhanced $19.0^\circ$ $(333)/(511)$ intensity compared with simulated solvent-free crystallographic models (Chui et al., 1999; Lin et al., 2014).
+
+\subsection{Thermal Stability and Compositional Stoichiometry by TGA/DTG}
+
+Figures~\ref{fig:tga} and~\ref{fig:dtg} display the thermogravimetric mass-loss curve and corresponding first-derivative thermogravimetric (DTG) profile of HKUST-1 heated from $25\,^\circ\mathrm{C}$ to $580\,^\circ\mathrm{C}$ under $\mathrm{N_2}$. Two principal thermal regimes confirm both the thermal stability and coordination stoichiometry of the framework:
+\begin{enumerate}
+  \item \textbf{Stage I --- Dehydration and Guest Desorption ($25\text{--}120\,^\circ\mathrm{C}$, extending gradually to $300\,^\circ\mathrm{C}$):} An initial mass loss of $\sim 10.0\%$ occurs by $100\,^\circ\mathrm{C}$ ($90.1\%$ remaining mass), corresponding to evaporation of physisorbed pore water and axially coordinated $\mathrm{H_2O}$ ligands, followed by a gentle plateau slope ($90.1\% \rightarrow 81.2\%$ across $100\text{--}300\,^\circ\mathrm{C}$) from desorption of trace higher-boiling $\mathrm{DMF}$ ($T_b = 153\,^\circ\mathrm{C}$). Notably, the activated framework remains thermally stable against structural collapse up to $\sim 315\,^\circ\mathrm{C}$ (Li et al., 2009).
+  \item \textbf{Stage II --- Linker Decarboxylation and Framework Decomposition ($320\text{--}351\,^\circ\mathrm{C}$):} Between $320\,^\circ\mathrm{C}$ and $351\,^\circ\mathrm{C}$, the sample undergoes an abrupt $34.6\%$ mass loss (followed by secondary char oxidation/pyrolysis tapering to a stable $32.9\%$ inorganic $\mathrm{CuO}/\mathrm{Cu_2O}$ plateau above $450\,^\circ\mathrm{C}$). In the first-derivative DTG plot (Figure~\ref{fig:dtg}), finite-difference differentiation of quantized balance readings resolves the maximum decomposition rate of $-0.37\ \%/^\circ\mathrm{C}$ squarely between $325.9\,^\circ\mathrm{C}$ and $339.5\,^\circ\mathrm{C}$.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{hkust1_fig06_tga.pdf}
+  \caption{Thermogravimetric Analysis (TGA) Curve of HKUST-1 Under Nitrogen}
+  \label{fig:tga}
+  \fignote{Recorded on $\sim 10\ \mathrm{mg}$ sample heated at $10\,^\circ\mathrm{C/min}$ from $25\,^\circ\mathrm{C}$ to $580\,^\circ\mathrm{C}$ under $\mathrm{N_2}$, resolving Stage~I dehydration ($\sim 10.0\%$ near $100\,^\circ\mathrm{C}$), a thermal stability plateau up to $\sim 315\,^\circ\mathrm{C}$, Stage~II $\mathrm{BTC^{3-}}$ decarboxylation ($34.6\%$ rapid drop across $320\text{--}351\,^\circ\mathrm{C}$), and residual copper oxide ($\sim 32.9\%$).}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{hkust1_fig07_dtg.pdf}
+  \caption{First-Derivative Thermogravimetric (DTG) Profile of HKUST-1}
+  \label{fig:dtg}
+  \fignote{Discrete horizontal rate bands ($0.00$, $-0.185$, and $-0.370\ \%/^\circ\mathrm{C}$) reflect digital mass-step quantization across $0.2\,^\circ\mathrm{C}$ sampling intervals. Peak thermal decomposition rate ($-0.37\ \%/^\circ\mathrm{C}$) occurs between $325.9\,^\circ\mathrm{C}$ and $339.5\,^\circ\mathrm{C}$.}
+\end{figure}
+
+Compositional analysis of the two mass-loss steps corroborates the $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$ formula unit. Theoretically, each coordination unit ($M = 658.92\ \mathrm{g/mol}$) contains three coordinated $\mathrm{H_2O}$ molecules ($3 \times 18.015 = 54.05\ \mathrm{g/mol}$, or $8.20\ \mathrm{wt}\%$, rising to $\sim 10.0\ \mathrm{wt}\%$ with ambient pore moisture) and two $\mathrm{BTC^{3-}}$ linkers bearing six carboxylate ($-\mathrm{COO^-}$) groups that release six equivalents of $\mathrm{CO_2}$ upon decarboxylation ($6 \times 44.01 = 264.06\ \mathrm{g/mol}$, or $40.07\ \mathrm{wt}\%$), yielding an exact theoretical $6\,\mathrm{CO_2} : 3\,\mathrm{H_2O} = 2{:}1$ molar ratio and leaving $3\,\mathrm{CuO}$ ($3 \times 79.545 = 238.64\ \mathrm{g/mol}$, $36.22\ \mathrm{wt}\%$ hydrated basis or $32.9\ \mathrm{wt}\%$ with $\sim 9\%$ occluded solvent). On a normalized $100\ \mathrm{g}$ sample basis, the observed $\sim 10.0\ \mathrm{g}$ Stage~I water loss ($0.555\ \mathrm{mol}\ \mathrm{H_2O}$) and $34.6\ \mathrm{g}$ rapid Stage~II $\mathrm{CO_2}$ loss ($0.786\ \mathrm{mol}\ \mathrm{CO_2}$, or $47.0\ \mathrm{g} \approx 1.07\ \mathrm{mol}$ total Stage~II loss from $80.0\%$ to $32.9\%$) span $1.42{:}1$ to $1.93{:}1$ ($\approx 2{:}1$), confirming the expected trimesate-to-aqua coordination ratio of HKUST-1.
+
+\subsection{Spectrophotometric Methylene Blue Adsorption Performance}
+
+Figure~\ref{fig:beers_law} displays the Beer--Lambert calibration plot constructed at $\lambda_{\max} = 665\ \mathrm{nm}$ across $0.00\text{--}10.00\ \mu\mathrm{M}$ aqueous methylene blue standards ($b = 1.00\ \mathrm{cm}$), with individual calibration measurements and post-adsorption metrics compiled in Table~\ref{tab:adsorption_results}.
+
+Linear regression constrained through the blank origin yielded
+\begin{equation}\label{eq:beers_fit}
+  A = 0.0689\,C \qquad \left(R^2 = 0.9987\right)\,,
+\end{equation}
+where $C$ is expressed in $\mu\mathrm{M}$. Accounting for the $b = 1.00\ \mathrm{cm}$ optical path length and converting concentration units from $\mu\mathrm{mol/L}$ to $\mathrm{mol/L}$ establishes the molar absorptivity of methylene blue at $665\ \mathrm{nm}$:
+\begin{align}\label{eq:eps_calc}
+  \varepsilon_{665} &= \frac{0.0689\ \mathrm{AU}}{1.00\ \mathrm{cm} \times 10^{-6}\ \mathrm{mol/(L\cdot\mu M)}} \nonumber \\
+  &= 0.0689\ \mathrm{L/(\mu mol\cdot cm)} = 6.89 \times 10^4\ \mathrm{L/(mol\cdot cm)}\,,
+\end{align}
+in close agreement with established literature values for monomeric aqueous methylene blue ($\varepsilon_{665} \approx 6.5\text{--}7.5 \times 10^4\ \mathrm{L/(mol\cdot cm)}$) and confirming strict Beer--Lambert linearity ($R^2 = 0.9987$) across the micromolar working range.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{hkust1_fig08_beers_law.pdf}
+  \caption{Beer--Lambert Calibration Curve for Aqueous Methylene Blue at $\lambda_{\max} = 665\ \mathrm{nm}$}
+  \label{fig:beers_law}
+  \fignote{Measured in $1.00\ \mathrm{cm}$ cuvettes against a $\mathrm{DI}$ water blank. Linear least-squares regression gives $A = 0.0689\,C$ ($R^2 = 0.9987$), corresponding to $\varepsilon_{665} = 6.89 \times 10^4\ \mathrm{L/(mol\cdot cm)}$. The red diamond marks the clarified supernatant following $1\ \mathrm{h}$ contact with $10\ \mathrm{mg}$ activated HKUST-1 ($A_{\mathrm{final}} = 0.20\ \mathrm{AU}$, $C_1 = 2.90\ \mu\mathrm{M}$).}
+\end{figure}
+
+Following $1\ \mathrm{h}$ batch contact of $m = 0.010\ \mathrm{g}$ thermally activated HKUST-1 with $V = 10.0\ \mathrm{mL}$ ($0.0100\ \mathrm{L}$) of $C_0 = 10.00\ \mu\mathrm{M}$ methylene blue solution, the clarified upper supernatant recorded an absorbance of $A_{\mathrm{final}} = 0.20\ \mathrm{AU}$. Solving Equation~\eqref{eq:beers_fit} for the residual equilibrium dye concentration $C_1$ and substituting into Equation~\eqref{eq:adsorption_q} yields
+\begin{align}
+  C_1 &= \frac{A_{\mathrm{final}}}{0.0689\ \mathrm{\mu M^{-1}}} = \frac{0.20}{0.0689\ \mathrm{\mu M^{-1}}} = 2.90\ \mu\mathrm{M}\,, \label{eq:c1_calc} \\
+  Q &= \frac{\left(C_0 - C_1\right)V}{m} \nonumber \\
+  &= \frac{\left(10.00 - 2.90\right)\ \mathrm{\mu mol/L} \times 0.0100\ \mathrm{L}}{0.010\ \mathrm{g}}
+  = 7.10\ \mu\mathrm{mol/g}\,, \label{eq:q_calc}
+\end{align}
+corresponding to $71.0\%$ decolorization ($2.27\ \mathrm{mg\ MB/g\ HKUST\text{-}1}$, based on anhydrous $\mathrm{MBCl}$, $M = 319.85\ \mathrm{g/mol}$).
+
+\begin{table*}[!t]
+  \centering
+  \caption{Summary of Beer--Lambert Calibration Data and Batch Methylene Blue Adsorption Metrics}
+  \label{tab:adsorption_results}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{6pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}lrrY@{}}
+    \toprule
+    \textbf{Sample / Parameter} & \textbf{Conc., $C$ ($\mu\mathrm{M}$)} & \textbf{Abs. at $665\ \mathrm{nm}$ (AU)} & \textbf{Derived Metric / Notes} \\
+    \midrule
+    Blank ($\mathrm{DI}$ Water) & 0.00 & 0.000 & Optical reference ($b = 1.00\ \mathrm{cm}$) \\
+    \rowcolor{rowtint} Calibration Standard 1 & 2.00 & 0.115 & Volumetric dilution ($1{:}5$) \\
+    Calibration Standard 2 & 4.00 & 0.257 & Volumetric dilution ($2{:}5$) \\
+    \rowcolor{rowtint} Calibration Standard 3 & 6.00 & 0.408 & Volumetric dilution ($3{:}5$) \\
+    Calibration Standard 4 & 8.00 & 0.546 & Volumetric dilution ($4{:}5$) \\
+    \rowcolor{rowtint} Stock Solution ($C_0$) & 10.00 & 0.705 & Initial batch feed ($V = 10.0\ \mathrm{mL}$) \\
+    \midrule
+    Post-Adsorption Supernatant ($C_1$)$^\dagger$ & 2.90 & 0.200 & $71.0\%$ dye removal ($1\ \mathrm{h}$, $10\ \mathrm{mg}$ MOF) \\
+    \rowcolor{rowtint} Batch Adsorption Capacity ($Q$) & --- & --- & $7.10\ \mu\mathrm{mol/g}$ ($2.27\ \mathrm{mg/g}$; $10.0\ \mu\mathrm{mol/g}$ batch max) \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{$\dagger$ Post-adsorption absorbance ($A_{\mathrm{final}} = 0.20\ \mathrm{AU}$) reflects an approximated single-point benchmark reading under $1\ \mathrm{h}$ manual shaking; at $C_0 = 10.00\ \mu\mathrm{M}$, $V = 0.010\ \mathrm{L}$, and $m = 0.010\ \mathrm{g}$, total available solute imposes an upper stoichiometric batch limit of $Q_{\max,\mathrm{batch}} = C_0 V / m = 10.00\ \mu\mathrm{mol/g}$.}
+\end{table*}
+
+Mechanistically, cationic methylene blue ($\mathrm{MB^+}$, molecular dimensions $\sim 1.43 \times 0.61 \times 0.40\ \mathrm{nm}$) adsorbs onto activated HKUST-1 ($0.9\ \mathrm{nm}$ main square channels) via electrostatic attraction to negatively polarized carboxylate oxygen atoms, Lewis acid--base coordination at open $\mathrm{Cu^{2+}}$ sites, and $\pi\text{--}\pi$ stacking interactions with the aromatic $\mathrm{BTC^{3-}}$ rings (Lin et al., 2014). Although $Q = 7.10\ \mu\mathrm{mol/g}$ confirms substantial dye removal ($71.0\%$ of total dissolved dye), it sits well below upper microporous sorption capacities reported for optimized HKUST-1 systems---such as $15\text{--}600\ \mu\mathrm{mol/g}$ Langmuir monolayer dye capacities at elevated equilibrium concentrations (Lin et al., 2014) or $4.2\ \mathrm{mmol/g}$ small-molecule $\mathrm{CO_2}$ sorption capacities in high-BET-area HKUST-1 synthesized under mild conditions (Chen et al., 2018)---for four distinct experimental reasons:
+\begin{enumerate}
+  \item \textbf{Finite Batch Solute Loading Ceiling:} Because $10.0\ \mathrm{mL}$ of $10.00\ \mu\mathrm{M}$ solution contains only $0.100\ \mu\mathrm{mol}$ of methylene blue in contact with $0.010\ \mathrm{g}$ of MOF, even $100\%$ quantitative removal ($C_1 = 0$) caps measurable uptake at $Q_{\max,\mathrm{batch}} = 10.00\ \mu\mathrm{mol/g}$; probing full monolayer saturation requires concentrated millimolar dye isotherms.
+  \item \textbf{Approximated Single-Point Post-Treatment Reading:} The post-treatment absorbance ($A_{\mathrm{final}} = 0.20\ \mathrm{AU}$) served as an approximated benchmark determination rather than a multi-replicate kinetic series.
+  \item \textbf{Mass-Transfer and Contact-Time Constraints:} Periodic/manual vial shaking over a single $1\ \mathrm{h}$ incubation period may not achieve full intraparticle pore diffusion equilibrium for bulky $\mathrm{MB^+}$ cations entering $0.9\ \mathrm{nm}$ windows.
+  \item \textbf{Incomplete Pore Activation:} Drying at $130\,^\circ\mathrm{C}$ for $1\ \mathrm{h}$ without dynamic vacuum leaves residual occluded $\mathrm{DMF}$ ($T_b = 153\,^\circ\mathrm{C}$, observed in FT-IR at $2970\ \mathrm{cm^{-1}}$ and TGA between $120\text{--}300\,^\circ\mathrm{C}$), partially blocking internal micropore volume.
+\end{enumerate}
+
+% ==========================================================================
+% 4. CONCLUSION
+% ==========================================================================
+\section{Conclusion}
+
+The microporous copper(II) coordination polymer HKUST-1 ($[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$) was successfully synthesized at room temperature within $10\ \mathrm{min}$ via green ultrasonic cavitation ($40\ \mathrm{kHz}$, $120\ \mathrm{W}$), characterized across four complementary solid-state analytical techniques, and demonstrated as an effective adsorbent for aqueous methylene blue remediation. Stoichiometric analysis confirmed $\mathrm{Cu(CH_3COO)_2\cdot H_2O}$ as the limiting precursor ($3\,\mathrm{Cu^{2+}}{:}2\,\mathrm{BTC^{3-}}$), establishing theoretical yields of $2.02\ \mathrm{g}$ hydrated ($1.85\ \mathrm{g}$ activated) across the full stock batch and $100.8\ \mathrm{mg}$ hydrated ($92.5\ \mathrm{mg}$ activated) per $12\ \mathrm{mL}$ reaction tube. Optical microscopy contrasted the uniform sub-micrometer green-blue dispersion generated by sonochemical nucleation against large faceted solvothermal octahedra. FT-IR spectroscopy confirmed exhaustive linker deprotonation and dicopper paddlewheel assembly via shifting of $\nu(\mathrm{C{=}O})$ from $1689.64\ \mathrm{cm^{-1}}$ to $\nu_{\mathrm{as}}(\mathrm{COO^-}) = 1643.35\ \mathrm{cm^{-1}}$ and $\nu_{\mathrm{s}}(\mathrm{COO^-}) = 1373.32\ \mathrm{cm^{-1}}$ alongside $\nu(\mathrm{Cu{-}O})$ at $486.06\ \mathrm{cm^{-1}}$. Ambient PXRD matched simulated face-centered cubic ($Fm\bar{3}m$) reflections across $5^\circ\text{--}30^\circ\ 2\theta$, while TGA/DTG verified thermal stability to $\sim 315\,^\circ\mathrm{C}$ and confirmed the expected $2{:}1$ carboxylate-to-water stoichiometry ($\sim 10.0\%$ dehydration near $100\,^\circ\mathrm{C}$; $34.6\%$ decarboxylation across $320\text{--}351\,^\circ\mathrm{C}$, peaking at $-0.37\ \%/^\circ\mathrm{C}$). Finally, Beer--Lambert spectrophotometry at $665\ \mathrm{nm}$ ($\varepsilon = 6.89 \times 10^4\ \mathrm{L/(mol\cdot cm)}$, $R^2 = 0.9987$) demonstrated $71.0\%$ methylene blue removal ($Q = 7.10\ \mu\mathrm{mol/g}$ out of a $10.00\ \mu\mathrm{mol/g}$ batch stoichiometric ceiling). Future work should employ dynamic vacuum solvent exchange/activation at $150\,^\circ\mathrm{C}$ and conduct multi-concentration Langmuir isotherm and pseudo-second-order kinetic trials under continuous mechanical agitation to quantify ultimate saturation capacity.
+
+% ==========================================================================
+% ACKNOWLEDGMENTS
+% ==========================================================================
+\section*{Acknowledgments}
+
+This inorganic chemistry technical report presents the room-temperature sonochemical synthesis, multi-modal solid-state characterization, and spectrophotometric aqueous dye-remediation evaluation of the microporous copper(II) benzenetricarboxylate metal-organic framework HKUST-1, developed in CHEM~438 in the Department of Chemical Engineering and Materials Science at Kettering University. Sincere gratitude is extended to Dr. Montserrat Rabago-Smith, Associate Professor of Chemistry at Kettering University, for her guidance and feedback throughout the development of this report. Special recognition is extended to Stephen S.-Y. Chui and colleagues for establishing the crystal architecture of $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$, Zhi-Qiang Li and colleagues for developing ambient-temperature ultrasonic synthesis protocols for Cu-BTC frameworks, and Shuang Lin and colleagues for elucidating the aqueous methylene blue adsorption behavior of HKUST-1.
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\section*{References}
+
+\begin{apareferences}
+American Chemical Society. (n.d.). \textit{12 principles of green chemistry}. ACS Green Chemistry Institute. \url{https://www.acs.org/greenchemistry/principles/12-principles-of-green-chemistry.html}
+
+Chen, Y., Mu, X., Lester, E., \& Wu, T. (2018). High efficiency synthesis of HKUST-1 under mild conditions with high BET surface area and $\mathrm{CO_2}$ uptake capacity. \textit{Progress in Natural Science: Materials International}, \textit{28}(5), 584--589. \url{https://doi.org/10.1016/j.pnsc.2018.08.002}
+
+Chui, S. S.-Y., Lo, S. M.-F., Charmant, J. P. H., Orpen, A. G., \& Williams, I. D. (1999). A chemically functionalizable nanoporous material $[\mathrm{Cu_3(TMA)_2(H_2O)_3}]_n$. \textit{Science}, \textit{283}(5405), 1148--1150. \url{https://doi.org/10.1126/science.283.5405.1148}
+
+Li, Z.-Q., Qiu, L.-G., Xu, T., Wu, Y., Wang, W., Wu, Z.-Y., \& Jiang, X. (2009). Ultrasonic synthesis of the microporous metal--organic framework $\mathrm{Cu_3(BTC)_2}$ at ambient temperature and pressure: An efficient and environmentally friendly method. \textit{Materials Letters}, \textit{63}(1), 78--80. \url{https://doi.org/10.1016/j.matlet.2008.09.010}
+
+Lin, S., Song, Z., Che, G., Ren, A., Li, P., Liu, C., \& Zhang, J. (2014). Adsorption behavior of metal--organic frameworks for methylene blue from aqueous solution. \textit{Microporous and Mesoporous Materials}, \textit{193}, 27--34. \url{https://doi.org/10.1016/j.micromeso.2014.03.004}
+
+Rowsell, J. L. C., \& Yaghi, O. M. (2006). Effects of functionalization, catenation, and variation of the metal oxide and organic linking units on the low-pressure hydrogen adsorption properties of metal--organic frameworks. \textit{Journal of the American Chemical Society}, \textit{128}(4), 1304--1315. \url{https://doi.org/10.1021/ja056639q}
+
+Sigma-Aldrich. (n.d.). \textit{Safety data sheets and product specifications: Basolite\textsuperscript{\textregistered} C 300 (HKUST-1) and synthesis reagents}. MilliporeSigma. \url{https://www.sigmaaldrich.com/}
+
+Suslick, K. S. (Ed.). (1988). \textit{Ultrasound: Its chemical, physical, and biological effects}. VCH Publishers.
+
+Suslick, K. S. (1990). Sonochemistry. \textit{Science}, \textit{247}(4949), 1439--1445. \url{https://doi.org/10.1126/science.247.4949.1439}
+
+University of South Florida. (2016). \textit{Organic chemistry laboratory manual}. Department of Chemistry, University of South Florida.
+
+Zhou, H.-C., \& Kitagawa, S. (2014). Metal--organic frameworks (MOFs). \textit{Chemical Society Reviews}, \textit{43}(16), 5415--5418. \url{https://doi.org/10.1039/C4CS90059F}
+\end{apareferences}
+
+\clearpage
+
+% ==========================================================================
+% APPENDICES
+% ==========================================================================
+\appendix
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\theHtable}{\Alph{section}\arabic{table}}
+
+% ==========================================================================
+% APPENDIX A: CHEMICAL SAFETY AND GHS HAZARD REGISTRY
+% ==========================================================================
+\section{Chemical Safety and GHS Hazard Registry}\label{app:safety}
+\setcounter{table}{0}
+
+Table~\ref{tab:ghs_hkust1} summarizes the Chemical Abstracts Service (CAS) registry numbers, Globally Harmonized System (GHS) hazard classifications, and primary health/environmental hazards for all reagents and materials used in the HKUST-1 synthesis and methylene blue adsorption study.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Reagent CAS Registry Numbers, GHS Classifications, and Toxicological Hazards}
+  \label{tab:ghs_hkust1}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{1.35in}lL{1.85in}Y@{}}
+    \toprule
+    \textbf{Chemical} & \textbf{CAS No.} & \textbf{GHS Hazard Categories} & \textbf{Primary Health, Physical, and Environmental Hazards} \\
+    \midrule
+    Deionized Water ($\mathrm{H_2O}$) & 7732-18-5 & Non-hazardous & Non-hazardous aqueous solvent and spectrophotometric blank. \\
+    \rowcolor{rowtint} Ethanol ($\mathrm{C_2H_5OH}$, $95\%$) & 64-17-5 & Flammable Liquids (Cat.~2); Eye Irritation (Cat.~2A); STOT-SE CNS (Cat.~3) & Highly flammable liquid and vapor; causes severe eye and moderate skin irritation; high vapor inhalation or ingestion induces CNS depression, nausea, dizziness, and respiratory distress. \\
+    Copper(II) Acetate Monohydrate ($\mathrm{Cu(CH_3COO)_2\cdot H_2O}$) & 6046-93-1 & Acute Oral Toxicity (Cat.~4); Skin Corrosion (Cat.~1B); Serious Eye Damage (Cat.~1); Aquatic Acute (Cat.~1) \& Chronic (Cat.~2) & Harmful if swallowed; causes severe skin burns and irreversible eye damage; very toxic to aquatic organisms with long-lasting environmental effects. \\
+    \rowcolor{rowtint} 1,3,5-Benzenetricarboxylic Acid ($\mathrm{H_3BTC}$, $98\%$) & 554-95-0 & Skin Irritation (Cat.~2); Eye Irritation (Cat.~2A); STOT-SE Respiratory (Cat.~3) & Causes skin irritation, serious eye irritation, and upper respiratory dust irritation upon inhalation. \\
+    \textit{N},\textit{N}-Dimethylformamide ($\mathrm{DMF}$) & 68-12-2 & Flammable Liquids (Cat.~3); Acute Dermal \& Inhalation Toxicity (Cat.~4); Eye Irritation (Cat.~2A); Carcinogenicity (Cat.~1B); Reproductive Toxicity (Cat.~1B) & Flammable liquid and vapor; harmful in contact with skin or if inhaled; causes serious eye irritation; may damage fertility or the unborn child (handle strictly in fume hood). \\
+    \rowcolor{rowtint} HKUST-1 (Basolite\textsuperscript{\textregistered}~C~300, $[\mathrm{Cu_3(BTC)_2(H_2O)_3}]_n$) & 51937-85-0 & Acute Oral Toxicity (Cat.~3); Skin Irritation (Cat.~2); Eye Irritation (Cat.~2A); STOT-SE Eyes (Cat.~1); STOT-RE Kidney (Cat.~2); Aquatic Acute \& Chronic (Cat.~1) & Toxic if swallowed; causes skin and serious eye irritation and potential organ damage (eyes, kidney upon repeated oral exposure); very toxic to aquatic life with long-lasting effects. \\
+    Methylene Blue Hydrate ($\mathrm{C_{16}H_{18}ClN_3S\cdot\mathit{x}H_2O}$) & 122965-43-9 & Acute Oral Toxicity (Cat.~4); Eye Irritation (Cat.~2A) & Harmful if swallowed; causes eye and mild skin staining/irritation. \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+% ==========================================================================
+% APPENDIX B: SHIMADZU FT-IR PEAK INTEGRATION TABLES
+% ==========================================================================
+\section{Complete Shimadzu FT-IR Peak Integration Tables}\label{app:ftir_raw}
+\setcounter{table}{0}
+
+Tables~\ref{tab:app_ftir_btc} and~\ref{tab:app_ftir_mof} reproduce the complete Shimadzu peak-picking and baseline-corrected integration outputs from \texttt{Data465} (free $\mathrm{H_3BTC}$ ligand) and \texttt{Data491} (ultrasonically synthesized HKUST-1).
+
+\begin{table*}[!t]
+  \centering
+  \caption{Shimadzu FT-IR Peak Table for Free $\mathrm{H_3BTC}$ Ligand (\texttt{Data465})}
+  \label{tab:app_ftir_btc}
+  \renewcommand{\arraystretch}{1.10}
+  \setlength{\tabcolsep}{6.5pt}
+  \footnotesize
+  \begin{tabular}{@{}rrrrrrrr@{}}
+    \toprule
+    \textbf{No.} & \textbf{Peak ($\mathrm{cm^{-1}}$)} & \textbf{Intensity ($\%T$)} & \textbf{Corr. Intensity} & \textbf{Base H ($\mathrm{cm^{-1}}$)} & \textbf{Base L ($\mathrm{cm^{-1}}$)} & \textbf{Area} & \textbf{Corr. Area} \\
+    \midrule
+    1 & 455.20 & 96.83 & 4.13 & 470.63 & 432.05 & 52.801 & 87.714 \\
+    \rowcolor{rowtint} 2 & 532.35 & 69.92 & 29.21 & 578.64 & 470.63 & 1362.706 & 1297.207 \\
+    3 & 609.51 & 88.12 & 6.77 & 632.65 & 578.64 & 411.010 & 153.337 \\
+    \rowcolor{rowtint} 4 & 686.66 & 55.00 & 40.90 & 709.80 & 632.65 & 1603.654 & 1220.402 \\
+    5 & 740.67 & 66.32 & 29.61 & 763.81 & 709.80 & 804.428 & 593.256 \\
+    \rowcolor{rowtint} 6 & 879.54 & 73.30 & 4.10 & 902.69 & 763.81 & 2491.153 & 328.396 \\
+    7 & 1111.00 & 84.09 & 7.74 & 1134.14 & 1026.13 & 1005.205 & 203.073 \\
+    \rowcolor{rowtint} 8 & 1265.30 & 54.42 & 34.31 & 1311.59 & 1134.14 & 4392.817 & 2539.657 \\
+    9 & 1396.46 & 69.67 & 20.40 & 1427.32 & 1350.17 & 1374.333 & 651.491 \\
+    \rowcolor{rowtint} 10 & 1450.47 & 79.48 & 11.41 & 1489.05 & 1427.32 & 783.927 & 284.786 \\
+    11 & 1604.77 & 83.67 & 4.77 & 1620.21 & 1489.05 & 1033.991 & $-53.833$ \\
+    \rowcolor{rowtint} 12 & 1689.64 & 59.60 & 32.07 & 1766.80 & 1620.21 & 3374.162 & 2188.034 \\
+    13 & 2538.32 & 81.69 & 4.39 & 2607.76 & 2260.57 & 4666.484 & 558.153 \\
+    \rowcolor{rowtint} 14 & 2816.07 & 81.45 & 0.80 & 2839.22 & 2731.20 & 1846.734 & 28.763 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+  \centering
+  \caption{Shimadzu FT-IR Peak Table for Ultrasonically Synthesized HKUST-1 (\texttt{Data491})}
+  \label{tab:app_ftir_mof}
+  \renewcommand{\arraystretch}{1.10}
+  \setlength{\tabcolsep}{6.5pt}
+  \footnotesize
+  \begin{tabular}{@{}rrrrrrrr@{}}
+    \toprule
+    \textbf{No.} & \textbf{Peak ($\mathrm{cm^{-1}}$)} & \textbf{Intensity ($\%T$)} & \textbf{Corr. Intensity} & \textbf{Base H ($\mathrm{cm^{-1}}$)} & \textbf{Base L ($\mathrm{cm^{-1}}$)} & \textbf{Area} & \textbf{Corr. Area} \\
+    \midrule
+    1 & 486.06 & 60.61 & 5.11 & 509.21 & 462.92 & 1708.217 & 121.418 \\
+    \rowcolor{rowtint} 2 & 725.23 & 65.35 & 10.30 & 748.38 & 709.80 & 1123.300 & 196.314 \\
+    3 & 879.54 & 75.56 & 17.68 & 925.83 & 848.68 & 846.842 & 372.199 \\
+    \rowcolor{rowtint} 4 & 1041.56 & 50.84 & 34.72 & 1064.71 & 972.12 & 1658.826 & 692.866 \\
+    5 & 1087.85 & 72.42 & 12.04 & 1211.30 & 1064.71 & 1133.803 & $-222.046$ \\
+    \rowcolor{rowtint} 6 & 1273.02 & 94.61 & 3.70 & 1303.88 & 1211.30 & 247.118 & 128.634 \\
+    7 & 1373.32 & 54.00 & 39.28 & 1404.18 & 1342.46 & 1302.775 & 888.343 \\
+    \rowcolor{rowtint} 8 & 1442.75 & 80.84 & 10.09 & 1573.91 & 1404.18 & 1130.351 & 311.228 \\
+    9 & 1643.35 & 62.66 & 35.83 & 1859.38 & 1604.77 & 1778.551 & 1579.050 \\
+    \rowcolor{rowtint} 10 & 2970.38 & 83.45 & 10.01 & 3024.38 & 2947.23 & 681.296 & 255.960 \\
+    11 & 3348.42 & 76.46 & 22.45 & 3726.47 & 3024.38 & 8352.426 & 7695.264 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\end{document}
